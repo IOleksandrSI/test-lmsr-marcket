@@ -7,7 +7,7 @@
     "serve": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "tsx watch apps/backend/src/main.ts"
+        "command": "tsc -p apps/backend/tsconfig.app.json && node dist/apps/backend/main.js"
       }
     },
     "build": {
@@ -39,7 +39,7 @@
     "generate-openapi": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "echo OpenAPI generation is configured in TASK-009"
+        "command": "tsc -p apps/backend/tsconfig.app.json && node dist/apps/backend/openapi.js"
       }
     }
   },

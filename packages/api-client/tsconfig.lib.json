@@ -6,9 +6,9 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "types": ["node"],
+    "types": ["node", "vite/client"],
     "lib": ["ES2022"]
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/generated/**", "src/**/*.spec.ts", "src/**/*.test.ts"]
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"]
 }

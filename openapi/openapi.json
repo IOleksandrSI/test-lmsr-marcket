@@ -1,0 +1,400 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/market": {
+      "get": {
+        "operationId": "MarketController_getMarket",
+        "summary": "Get current market",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Market"
+        ]
+      }
+    },
+    "/api/portfolio": {
+      "get": {
+        "operationId": "PortfolioController_getPortfolio",
+        "summary": "Get demo portfolio",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Portfolio"
+        ]
+      }
+    },
+    "/api/quote": {
+      "post": {
+        "operationId": "TradingController_getQuote",
+        "summary": "Get live trade quote",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Trading"
+        ]
+      }
+    },
+    "/api/trade": {
+      "post": {
+        "operationId": "TradingController_executeTrade",
+        "summary": "Execute trade",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TradeRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TradeResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Trading"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "LMSR Market API",
+    "description": "Mini LMSR prediction market API",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "MarketResponseDto": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "example": "Will BTC close above $100,000 on 31 Dec 2026?"
+          },
+          "b": {
+            "type": "number",
+            "example": 100
+          },
+          "qYes": {
+            "type": "number",
+            "example": 0
+          },
+          "qNo": {
+            "type": "number",
+            "example": 0
+          },
+          "pYes": {
+            "type": "number",
+            "example": 0.5
+          },
+          "pNo": {
+            "type": "number",
+            "example": 0.5
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN"
+            ],
+            "example": "OPEN"
+          },
+          "marketVersion": {
+            "type": "number",
+            "example": 0
+          }
+        },
+        "required": [
+          "question",
+          "b",
+          "qYes",
+          "qNo",
+          "pYes",
+          "pNo",
+          "status",
+          "marketVersion"
+        ]
+      },
+      "PortfolioResponseDto": {
+        "type": "object",
+        "properties": {
+          "collateral": {
+            "type": "number",
+            "example": 1000
+          },
+          "yesShares": {
+            "type": "number",
+            "example": 0
+          },
+          "noShares": {
+            "type": "number",
+            "example": 0
+          },
+          "payoutIfYes": {
+            "type": "number",
+            "example": 0
+          },
+          "payoutIfNo": {
+            "type": "number",
+            "example": 0
+          }
+        },
+        "required": [
+          "collateral",
+          "yesShares",
+          "noShares",
+          "payoutIfYes",
+          "payoutIfNo"
+        ]
+      },
+      "QuoteRequestDto": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "YES",
+              "NO"
+            ],
+            "example": "YES"
+          },
+          "shares": {
+            "type": "number",
+            "example": 10,
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "outcome",
+          "shares"
+        ]
+      },
+      "QuoteResponseDto": {
+        "type": "object",
+        "properties": {
+          "cost": {
+            "type": "number",
+            "example": 5.124947951362557
+          },
+          "avgPrice": {
+            "type": "number",
+            "example": 0.5124947951362557
+          },
+          "priceImpact": {
+            "type": "number",
+            "example": 2.4989590272511464
+          },
+          "newPriceYes": {
+            "type": "number",
+            "example": 0.52497918747894
+          },
+          "marketVersion": {
+            "type": "number",
+            "example": 0
+          }
+        },
+        "required": [
+          "cost",
+          "avgPrice",
+          "priceImpact",
+          "newPriceYes",
+          "marketVersion"
+        ]
+      },
+      "ApiErrorDetailDto": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "example": "shares"
+          },
+          "message": {
+            "type": "string",
+            "example": "shares must be an integer between 1 and 1000"
+          }
+        },
+        "required": [
+          "field",
+          "message"
+        ]
+      },
+      "ApiErrorResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "VALIDATION_ERROR"
+          },
+          "message": {
+            "type": "string",
+            "example": "Request validation failed."
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiErrorDetailDto"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "TradeRequestDto": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "YES",
+              "NO"
+            ],
+            "example": "YES"
+          },
+          "shares": {
+            "type": "number",
+            "example": 10,
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "marketVersion": {
+            "type": "number",
+            "example": 0,
+            "minimum": 0
+          }
+        },
+        "required": [
+          "outcome",
+          "shares",
+          "marketVersion"
+        ]
+      },
+      "TradeResponseDto": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "$ref": "#/components/schemas/QuoteResponseDto"
+          },
+          "market": {
+            "$ref": "#/components/schemas/MarketResponseDto"
+          },
+          "portfolio": {
+            "$ref": "#/components/schemas/PortfolioResponseDto"
+          }
+        },
+        "required": [
+          "quote",
+          "market",
+          "portfolio"
+        ]
+      }
+    }
+  }
+}

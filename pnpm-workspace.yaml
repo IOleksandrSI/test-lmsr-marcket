@@ -1,4 +1,8 @@
 packages:
   - "apps/*"
   - "packages/*"
+allowBuilds:
+  '@nestjs/core': true
+  esbuild: true
+  nx: true
 confirmModulesPurge: false

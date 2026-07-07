@@ -32,7 +32,7 @@
     "generate": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "echo API client generation is configured in TASK-010"
+        "command": "orval --config orval.config.ts"
       }
     }
   },
