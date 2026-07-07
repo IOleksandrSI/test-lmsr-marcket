@@ -1,0 +1,41 @@
+{
+  "name": "frontend",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/frontend/src",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite --config apps/frontend/vite.config.ts"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite build --config apps/frontend/vite.config.ts"
+      },
+      "outputs": ["{workspaceRoot}/dist/apps/frontend"]
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint apps/frontend --ext .ts,.tsx"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/frontend/tsconfig.app.json --noEmit"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config apps/frontend/vitest.config.ts"
+      },
+      "outputs": ["{workspaceRoot}/coverage/apps/frontend"]
+    }
+  },
+  "tags": ["scope:frontend", "type:app"]
+}
